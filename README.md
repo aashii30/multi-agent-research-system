@@ -2,51 +2,53 @@
 
 ## Overview
 
-Multi-Agent Research System is an AI-powered research assistant that automates the process of gathering, analyzing, and summarizing information from the web. The system uses multiple AI-driven components along with external tools to search for relevant information, extract content from web pages, generate structured research reports, and provide critical feedback on the generated reports.
+Multi-Agent Research System is an AI-powered research assistant that automates the process of gathering, analyzing, and summarizing information from the web. The system combines Large Language Models (LLMs), web search, content extraction, report generation, and evaluation into a single automated workflow.
+
+Built using LangChain, Google Gemini API, Tavily Search, BeautifulSoup, and Streamlit, the system performs end-to-end research by collecting information from multiple online sources, generating structured reports, and evaluating report quality through an AI-powered critic.
+
+---
 
 ## Features
 
-* Automated web research using Tavily Search
+* Automated web research using Tavily Search API
 * Real-time information retrieval from the internet
-* Web page content extraction using BeautifulSoup
-* AI-generated research reports
+* Multi-source content extraction using BeautifulSoup
+* AI-powered report generation using Gemini
 * Automated report evaluation and critique
-* Modular agent-based architecture
-* Easy integration with different LLM providers
+* Interactive Streamlit web interface
+* Source-backed research reports
+* Modular and extensible architecture
 
 ---
 
 ## Architecture
 
 ```text
-User Topic
+User Query
      │
      ▼
-Search Agent
+Streamlit UI
      │
      ▼
-Web Search Tool (Tavily)
-     │
-     ▼
-Search Results
+Tavily Search API
      │
      ▼
 URL Extraction
      │
      ▼
-Web Scraper (BeautifulSoup)
+Multi-Source Web Scraping
      │
      ▼
-Scraped Content
+Research Aggregation
      │
      ▼
-Writer Chain
+Writer Chain (Gemini)
      │
      ▼
 Research Report
      │
      ▼
-Critic Chain
+Critic Chain (Gemini)
      │
      ▼
 Feedback & Evaluation
@@ -56,7 +58,7 @@ Feedback & Evaluation
 
 ## Technology Stack
 
-### AI & Agent Framework
+### AI & LLM
 
 * LangChain
 * Google Gemini API
@@ -69,6 +71,10 @@ Feedback & Evaluation
 
 * BeautifulSoup
 * Requests
+
+### Frontend
+
+* Streamlit
 
 ### Utilities
 
@@ -83,11 +89,13 @@ Feedback & Evaluation
 ```text
 Multi-Agent-Research-System/
 │
+├── app.py
 ├── agents.py
-├── tools.py
 ├── pipeline.py
+├── tools.py
 ├── requirements.txt
 ├── .gitignore
+├── .env
 └── README.md
 ```
 
@@ -95,31 +103,41 @@ Multi-Agent-Research-System/
 
 ## How It Works
 
-### 1. Search Agent
+### 1. Web Search
 
-The Search Agent receives a research topic and uses the Tavily Search Tool to gather recent and relevant information from the web.
+The user enters a research topic through the Streamlit interface or command line. Tavily Search retrieves recent and relevant information from the web.
 
-### 2. Content Extraction
+### 2. URL Extraction
 
-Relevant URLs are extracted from the search results and passed to the scraping module. BeautifulSoup removes unnecessary HTML elements and extracts clean text content.
+Relevant URLs are extracted from the search results and prepared for content collection.
 
-### 3. Report Generation
+### 3. Multi-Source Content Extraction
 
-The Writer Chain analyzes the collected information and generates a structured research report containing:
+The system scrapes multiple web pages using BeautifulSoup and removes unnecessary HTML elements to obtain clean textual content.
+
+### 4. Research Aggregation
+
+Content from multiple sources is combined into a unified research context.
+
+### 5. Report Generation
+
+The Writer Chain analyzes the collected information and generates a structured report containing:
 
 * Introduction
+* Methodology
 * Key Findings
+* Comparative Analysis
 * Conclusion
 * Sources
 
-### 4. Report Evaluation
+### 6. Report Evaluation
 
 The Critic Chain reviews the generated report and provides:
 
-* Overall score
+* Overall Score
 * Strengths
-* Areas for improvement
-* Final verdict
+* Areas for Improvement
+* Final Verdict
 
 ---
 
@@ -138,12 +156,18 @@ cd multi-agent-research-system
 python -m venv .venv
 ```
 
-### Activate Environment
+### Activate Virtual Environment
 
-Windows:
+#### Windows
 
 ```bash
 .venv\Scripts\activate
+```
+
+#### Linux / Mac
+
+```bash
+source .venv/bin/activate
 ```
 
 ### Install Dependencies
@@ -156,7 +180,7 @@ pip install -r requirements.txt
 
 ## Environment Variables
 
-Create a `.env` file:
+Create a `.env` file in the project root directory:
 
 ```env
 GEMINI_API_KEY=your_gemini_api_key
@@ -167,35 +191,45 @@ TAVILY_API_KEY=your_tavily_api_key
 
 ## Run the Project
 
+### Streamlit Web Interface
+
+```bash
+streamlit run app.py
+```
+
+### Command Line Interface
+
 ```bash
 python pipeline.py
 ```
 
-Example:
+---
+
+## Example Research Topics
 
 ```text
-Enter a research topic:
 Impact of Artificial Intelligence on Healthcare
+
+Future of Renewable Energy
+
+Cybersecurity Threats in Cloud Computing
+
+Impact of Russia-Ukraine Conflict on Global Energy Markets
+
+Role of Generative AI in Software Development
 ```
-
-The system will:
-
-1. Search the web
-2. Extract detailed content
-3. Generate a research report
-4. Evaluate the report
 
 ---
 
 ## Future Enhancements
 
-* Streamlit Web Interface
-* Multi-Agent Orchestration using LangGraph
-* Report Export to PDF
-* Source Ranking and Filtering
-* Research History Storage
-* Multi-LLM Support
-* Deployment on Cloud Platforms
+* LangGraph-based multi-agent orchestration
+* Research memory and history tracking
+* PDF report export
+* Source credibility scoring
+* Human-in-the-loop approval workflow
+* Multi-LLM support
+* Cloud deployment
 
 ---
 
