@@ -10,7 +10,7 @@ load_dotenv()
 
 #model setup 
 llm = ChatGoogleGenerativeAI(
-    model="gemini-2.0-flash-lite",
+    model="gemini-2.5-flash", 
     temperature=0,
     google_api_key=os.getenv("GEMINI_API_KEY")
 )
@@ -20,7 +20,12 @@ llm = ChatGoogleGenerativeAI(
 def build_search_agent():
     return create_agent(
         model = llm,
-        tools= [web_search]
+        tools= [web_search],
+        system_prompt=(
+            "You are a search agent. Always use the web_search tool. "
+            "Return the search results exactly as provided by the tool. "
+            "Do not summarize. Do not remove URLs."
+        )
     )
 
 #2nd agent 
@@ -28,7 +33,12 @@ def build_search_agent():
 def build_reader_agent():
     return create_agent(
         model = llm,
-        tools = [scrape_url]
+        tools = [scrape_url],
+        system_prompt=(
+            "You are a reader agent. From the search results, select the most relevant URL. "
+            "Then call the scrape_url tool using only that URL. "
+            "Return the scraped content and mention the URL used."
+        )
     )
 
 
@@ -46,8 +56,8 @@ Research Gathered:
 Structure the report as:
 - Introduction
 - Key Findings (minimum 3 well-explained points)
-- Conclusion
-- Sources (list all URLs found in the research)
+- Conclusion 
+- Sources (List every URL mentioned in the research data)
 
 Be detailed, factual and professional."""),
 ])

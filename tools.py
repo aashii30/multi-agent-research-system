@@ -13,7 +13,7 @@ tavily = TavilyClient(api_key=os.getenv("TAVILY_API_KEY"))
 def web_search(query : str) -> str: 
     """Search the web for recent and relevant information on a given topic.
     Returns titles, URLs and snippets."""
-    results = tavily.search(query=query, max_results=3)
+    results = tavily.search(query=query, search_depth="advanced", max_results=3)
 
     output = []  
 
